@@ -1,0 +1,2 @@
+# Preserve the archived bytes for SHA-256 verification on all platforms.
+* -text

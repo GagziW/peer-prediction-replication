@@ -1,0 +1,14 @@
+{
+  "critical": 0.15687164744570015,
+  "draws": 2000,
+  "unit": "question within subject",
+  "seed": 42,
+  "calibration": {
+    "missing_answer": 191,
+    "uncertain_usage": 14
+  },
+  "confirmation": {
+    "missing_answer": 150,
+    "uncertain_usage": 8
+  }
+}

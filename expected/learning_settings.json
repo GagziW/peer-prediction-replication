@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "streams": 16,
+  "starts": [
+    "near_truth",
+    "near_pairs",
+    "permutations",
+    "iid"
+  ],
+  "rewards": [
+    8,
+    32,
+    128
+  ],
+  "cap_sweeps": 100,
+  "rounds": 200,
+  "batch": 28,
+  "uniform_exploration": 0.2,
+  "tolerance": 1e-10,
+  "sample_design": "Matched streams across rewards and starts, descriptive replay only",
+  "cost": "upper kTok, input plus output",
+  "lower_cost_sensitivity": false,
+  "numpy": "2.4.6",
+  "train_questions": 252,
+  "eval_questions": 182
+}

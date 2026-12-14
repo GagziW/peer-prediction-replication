@@ -1,0 +1,6 @@
+series,models,max_tokens,high,assigned,served,attempts,voted,valid,truncated,accuracy,matched_n,matched_accuracy,low_accuracy,matched_high_n,extra_matched_accuracy,high_accuracy,repeat_both_valid,repeat_agreed,repeat_agreement,calls,unmetered,metered_usd,booked_usd,metered_ktok,booked_ktok
+low,kimi-k2.6+kimi-k3,512,0,320,320,640,320,558,25,0.7515625,320,0.7515625,0.7515625,0,,,,,,640,0,0.3163247,0.3163247,124.181,124.181
+high,kimi-k2.6+kimi-k3,3072,1,320,141,282,136,242,39,0.9042553191489362,141,0.9042553191489362,0.7269503546099291,0,,,,,,282,1,1.67079621,1.72131621,289.291,293.843
+extra,kimi-k2.6+kimi-k3,8192,1,320,0,0,0,0,0,,0,,,0,,,,,,0,0,0.0,0.0,0.0,0.0
+glm,zai-org/GLM-5.3,512,0,320,166,166,161,161,5,0.8554216867469879,166,0.8554216867469879,0.7289156626506024,0,,,,,,166,0,0.04862341,0.04862341,38.528,38.528
+repeat,kimi-k2.6,512,0,320,0,0,0,0,0,,0,,,0,,,0,0,,0,0,0.0,0.0,0.0,0.0

@@ -1,0 +1,61 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  lefttext/.style={anchor=west},righttext/.style={anchor=east},
+  heading/.style={anchor=west,font=\sffamily\small\bfseries,text=inkblue}]
+\definecolor{inkblue}{RGB}{30,69,101}
+\definecolor{jade}{RGB}{4,113,102}
+\definecolor{clay}{RGB}{160,69,32}
+\definecolor{track}{RGB}{230,236,239}
+% Two decisions made by each controller. The intermediate answer is private.
+\fill[inkblue!7] (0,0) rectangle (11.8,.88);
+\node[inkblue,font=\sffamily\bfseries\footnotesize] at (1.53,.44) {Choose effort};
+\node at (4.32,.44) {Model answers B};
+\node[inkblue,font=\sffamily\bfseries\footnotesize] at (7.48,.44) {Report A or B?};
+\node at (10.45,.44) {Requester};
+\foreach \x in {2.6,5.72,8.77}
+  \draw[->,inkblue,thick] (\x,.44)--(\x+.45,.44);
+% The first two panels share the same zero-to-one scale.
+\foreach \y in {-1.39,-1.89,-3.66,-4.16}
+  \fill[track] (4.02,\y-.098) rectangle (10.13,\y+.098);
+\node[heading] at (.12,-.46) {A\quad What survives a merge at full effort?};
+\node[righttext] at (11.67,-.46) {256 labels into 16 groups};
+\node[lefttext] at (.12,-1.39) {Payment retained};
+\node[lefttext] at (.12,-1.89) {Accuracy ceiling};
+\fill[inkblue] (4.02,-1.488) rectangle ({4.02+6.11*16/17},-1.292);
+\fill[clay] (4.02,-1.988) rectangle ({4.02+6.11/16},-1.792);
+\node[righttext] at (11.67,-1.39) {\bfseries 94.1\%};
+\node[righttext] at (11.67,-1.89) {\bfseries 6.25\%};
+\draw[track,thick] (0,-2.29)--(11.8,-2.29);
+\node[heading] at (.12,-2.73) {B\quad How much weight must a faithful peer receive?};
+\node[righttext] at (11.67,-2.73) {10 labels};
+\node[lefttext] at (.12,-3.66) {Ordinary labels};
+\node[lefttext] at (.12,-4.16) {Private codes};
+\fill[inkblue] (4.02,-3.758) rectangle ({4.02+6.11*9/14},-3.562);
+\fill[jade] (4.02,-4.258) rectangle ({4.02+6.11/10},-4.062);
+\node[righttext] at (11.67,-3.66) {\bfseries 64.3\%};
+\node[righttext] at (11.67,-4.16) {\bfseries 10.0\%};
+\foreach \y in {-.96,-3.23}{
+  \foreach \x/\lab in {4.02/0,7.075/50,10.13/100}
+    \node[black!70,font=\sffamily\scriptsize] at (\x,\y) {\lab\%};}
+\draw[track,thick] (0,-4.56)--(11.8,-4.56);
+\node[heading] at (.12,-5) {C\quad Did private codes improve delivery in live trials?};
+\node[righttext] at (11.67,-5) {Equal budgets};
+\node[lefttext] at (.12,-5.49) {Assigned questions};
+\node at (7.075,-5.49) {Private minus ordinary (percentage points)};
+\foreach \x/\lab in {4.575/-10,7.075/0,9.575/+10}
+   \node[black!70,font=\sffamily\scriptsize] at (\x,-5.9) {$\lab$};
+\foreach \y in {-6.3,-6.8}
+   \draw[track] (4.02,\y)--(10.13,\y);
+\fill[jade] (7.075,-6.398) rectangle ({7.075+.25*100*12/256},-6.202);
+\fill[clay] (7.075,-6.898) rectangle ({7.075-.25*100*35.5/320},-6.702);
+\draw[inkblue] (7.075,-6.05)--(7.075,-7.05);
+\node[lefttext] at (.12,-6.3) {Trial 1\quad ($n=256$)};
+\node[lefttext] at (.12,-6.8) {Trial 2\quad ($n=320$)};
+\node[righttext] at (11.67,-6.3) {$\mathbf{+4.69}$};
+\node[righttext] at (11.67,-6.8) {$\mathbf{-11.09}$};
+\end{tikzpicture}
+\end{document}

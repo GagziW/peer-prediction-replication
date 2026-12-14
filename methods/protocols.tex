@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\definecolor{ink}{RGB}{24,61,89}
+\definecolor{muted}{RGB}{39,82,84}
+\newcommand{\ind}{\mathbf{1}}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\hypersetup{pdftitle={Replication materials. Experimental protocols},pdfauthor={Leon Witt and Lucy Klinger}}
+\begin{document}
+\textcolor{muted}{\sffamily\small REPLICATION MATERIALS\hfill EXPERIMENTAL PROTOCOLS}\par
+\vspace{2pt}\hrule\medskip
+{\large\sffamily\color{ink} Experimental protocols\par}
+{\LARGE\bfseries High effort and lost information in peer prediction for language model agents\par}
+Leon Witt$^{1}$ and Lucy Klinger$^{1,2}$\par
+{\small $^{1}$Shanghai Institute for Mathematics and Interdisciplinary Sciences, Shanghai, China\\
+$^{2}$Center for Mathematics and Interdisciplinary Sciences, Fudan University, Shanghai, China\par}
+\medskip
+Sections S1--S5 describe learning on archived responses. Sections S6--S7
+cover the two prospective trials and the matched panel. Section S8
+reports the exploratory comparison of reporting menus and payments.
+Section S9 describes the earlier trial with fixed reporting. Online
+Resource~1 supplies the numerical records and reproduction programs.
+\subsection{Joint adaptation on stored answers}
+\label{app:joint_learning}
+We replay two learning rules using only the 252 calibration questions
+and their stored outputs. Each of six software controllers can change
+its native setting and every row of its answer-to-report map, including
+withholding. Missing inputs remain missing. We use upper token costs
+when a meter is missing. Both rules optimize ordinary excess agreement
+with fixed assignment counts. Neither sees answer keys. All policies
+are frozen before evaluation on the 182 confirmation questions. Both
+splits appeared in earlier analyses, so this is an exploratory evaluation.
+
+\paragraph{Matched starts.}
+For each $r\in\{8,32,128\}$ we use the same 16 pseudorandom streams
+derived from seed 42. Each agent begins at a uniformly sampled setting.
+The first two starts perturb either truthful reporting or the five-pair
+convention by replacing two uniformly sampled rows per agent with
+independent, uniformly chosen different labels. The other two starts
+use independent random permutations or maps with each output drawn
+independently and uniformly. Each stream shares starting settings across
+conditions, and the same two rows are perturbed in the first two starts.
+
+\paragraph{Sequential oracle.}
+Given the entire empirical calibration game, agents take turns in a new
+random order each sweep. Each chooses a jointly optimal setting and map
+against the current peers, changing only for a utility gain above
+$10^{-10}$. Stop at the first sweep with no changes or after 100 sweeps.
+
+\paragraph{Simultaneous sampled learner.}
+For each of 200 rounds, draw 28 distinct calibration questions and one
+common generation index uniformly, allowing reuse across rounds. Agents
+commit before seeing current peer reports. For five rounds they retain
+the initial map, visit each setting once in random order starting with
+the initial setting, and fill remaining rounds with that initial setting.
+Thereafter agents choose their estimated best setting with probability
+$0.8$ and sample uniformly otherwise, using the estimated best map for
+the chosen setting. All starts and rewards share question, generation
+and exploration draws within stream.
+
+After submission each agent sees its own answers and token use at the
+chosen setting and the other five agents' submitted reports. Let
+$f_t(b)$ be the fraction of these five reports equal to valid label $b$
+on question $t$. For each input $z$ and candidate report $b$, record
+\[
+  \frac1{28}\sum_{t=1}^{28}\ind\{Z_i^t=z\}
+  \left(f_t(b)-\frac1{27}\sum_{v\ne t}f_v(b)\right).
+\]
+Withholding has coefficient zero. Average these coefficients and costs
+over all visits to the setting. The sum of row maxima times $r$ minus
+average cost gives its estimated best utility. In a row tie, keep the
+initial report if optimal, otherwise use the first maximizing label for
+a positive maximum and withhold for zero. Setting ties favor the first
+menu entry. Evaluate the greedy recommendation after round 200, with
+exploration off. This learner sees no unchosen settings but can evaluate
+alternative reports after submission. Its feedback is richer than the
+scalar payment in the live comparison, and pooling past observations
+against changing peers gives no convergence guarantee.
+
+\paragraph{Interpretation.}
+A shared lossy convention requires identical maps on all ten inputs
+for all six agents, no withholding, and two through nine distinct output
+labels. The unchanged-report comparison keeps the learned settings fixed.
+Confirmation deviation gains maximize over the evaluation bank itself
+and can be inflated by sampling noise. The 16 streams measure variation
+in the algorithm on one response bank. They provide no independent
+question or API replications.
+
+\subsection{Learning under randomized answer codes}
+\label{app:coded_learning}
+At $r=32$ we repeat the sampled learner in
+Sect.~\ref{app:joint_learning}, retaining its four starts, 16 streams,
+200 rounds, 28 questions per round and 20\% uniform exploration. The
+four treatments are ordinary excess agreement, the centered score with
+unchanged labels, and the centered score with either shared or private
+codes. Starting policies, workload draws and exploration draws are paired.
+The ordinary treatment must reproduce the original sampled learner's
+recommendations at every recorded checkpoint.
+
+In the coded treatments the scorer draws uniform permutations after
+inference, independently for every agent, stream, round and question.
+For shared codes everyone
+uses the first agent's draw. Each controller commits to a setting and
+local map before seeing the current code. The scorer encodes the stored
+answer, applies the map and decodes each submitted report. Controllers
+see neither codebooks nor canonical answers. After all reports are final, the scorer can return the contrast below
+for each possible local output on each question. Each controller groups
+the vectors by its own local inputs to reconstruct its coefficient table.
+The scorer needs only the keys and submitted reports. It need never
+observe the private input. The controller receives metered cost after
+submission.
+
+For centered scores let $P_{it}$ encode agent $i$'s answer on question
+$t$, taking $P_{it}=I$ in the unchanged-label control.
+For a canonical answer $d$, let $h_{it}(d)$ be the fraction of the five
+decoded peer reports equal to $d$, minus the fraction of valid peer
+reports divided by $L$. A candidate local output $b$ on question $t$
+earns the contrast
+\[
+ h_{it}(P_{it}^{-1}b)
+ -\frac{1}{27}\sum_{v\ne t}h_{iv}(P_{it}^{-1}b).
+\]
+The cross-question term uses the focal question's inverse code.
+Sum these contrasts by local input and divide by 28. Withholding and
+missing signals have zero coefficients. Players update only after the
+batch. This requires a trusted scorer able to provide richer feedback
+than a scalar payment. The exercise tests learning under this interface
+and does not establish that unrestricted agents would respect it.
+
+After freezing all recommendations we estimate decoded plurality
+accuracy on the 182 confirmation questions using 128 fresh draws of
+the evaluation codes per profile. Keys are independent across questions
+and stored generations. We score each generation separately. The shared
+and private designs again use paired draws. Reported Monte Carlo standard
+errors describe variation from these keys conditional on the fixed bank
+and learned policies. Exact identity requires every local map row to
+pass its input through, including inputs absent from a particular batch.
+
+\subsection{One fixed reference agent}
+\label{app:anchor_learning}
+We repeat the $r=32$ sampled experiment in
+Sect.~\ref{app:coded_learning} with one of the six agents held at
+its lowest native setting throughout, including exploration. This
+reference agent forwards every valid signal unchanged and keeps its
+original failures. Its answers can be wrong. It occupies an existing
+roster slot, contributes to peer scores and plurality votes, and counts
+toward the reported inference cost. No answer key enters the controller
+or payment.
+
+We rotate the reference role through all six models. The other five
+agents adapt settings and reporting rules under the centered score,
+with either unchanged labels or private codes. Each reference choice
+uses the same four starts, 16 streams, 200 rounds, 28 questions per round
+and 20\% exploration as the corresponding unrestricted experiment.
+Common random draws pair workloads, exploration and code assignments
+where applicable. We freeze every policy before evaluating confirmation
+accuracy, using 128 paired draws of fresh private codes. The unchanged
+comparison holds each terminal setting fixed and forwards every answer.
+
+An identity outcome requires all five adaptive agents to forward all
+ten inputs unchanged. We report each reference choice and an equally
+weighted average over the six. The resulting 96 profiles per start
+and treatment share questions and random streams. Their frequencies
+describe this replay and cannot be interpreted as independent trials
+of a population guarantee.
+
+\subsection{Changing the reference weight without private codes}
+\label{app:weighted_learning}
+We repeat the fixed-reference experiment in Sect.~\ref{app:anchor_learning}
+without randomizing answer labels. For each strategic agent $i$ and
+reference $j$, the score is
+\[
+  \alpha q^c_{ij}+\frac{1-\alpha}{4}\sum_{k\ne i,j} q^c_{ik},
+  \qquad \alpha\in\{0.2,0.5,0.8,1\},
+\]
+where $q^c$ uses centered matches and the full assignment denominators.
+The uniform comparison reuses the original uncoded profiles. We check
+the weighted implementation at $\alpha=0.2$ against all 64 terminal
+profiles with the first reference. At $\alpha=1$ the reference alone
+determines each agent's payment. In every treatment all six agents
+retain equal votes, and the total token cost includes the reference.
+
+The other five agents learn both their settings and their reporting
+maps, including withholding. We retain $r=32$, 200 rounds of 28 questions,
+20\% exploration, four starts and 16 matched streams for each of the
+six minimum-setting references. After freezing the policies, we compare
+confirmation accuracy with unchanged reports at the same settings.
+We also measure each learner's score change if it alone restores
+identity at its terminal setting. Each weight yields 96 profiles per
+start and 384 overall. These equally weighted summaries describe the
+same underlying response bank.
+
+\subsection{Random checks and one-pass learning}\label{app:extra}
+
+\paragraph{Random checks.}
+The six-model check experiment uses the settings, question draws, starts and
+exploration of Sect.~\ref{app:weighted_learning}. We draw a separate
+uniform number per stream and round using seed sequence $(42,731)$.
+We check the batch if this number is below $p$, sharing the draws
+across the six references and all starts. At $p=.2$ and $.8$ the realized
+check rates were 20.56\% and 80.44\%. Unchecked batches have either
+a four-peer score or a zero coefficient table. We charge the five
+agents' inference on every batch and keep the reward scale at 32.
+All 384 profiles at $p=1$ match the continuous full-weight control.
+The evaluation vote omits the reference even if checked. We average
+over 128 fresh code draws for nonidentity coded maps. The paired
+intervals use the procedure in the article's appendix on uncertainty in the weight test,
+including the same question resamples for token cost.
+
+\paragraph{One-pass replay.}
+For the one-pass experiment, we align 3,150 fixed-setting records by
+question hash, model and setting using the workload order in
+Sect.~\ref{sec:live_pilot}. The replay order describes the feedback
+available to learners. It does not reconstruct request timestamps.
+Each workload starts from scratch. One of three agents stays at
+minimum. The other two retain the initial map for two rounds, visiting
+the minimum and maximum settings once each in random order. They
+then follow the sampled learner with 20\% exploration, $r=32$ and
+batches of seven. All methods use centered scores. Private permutations
+are fresh for each question and agent. All settings and maps are fixed
+before the batch. We record predictions before applying feedback.
+Rerunning with the last five rounds removed must reproduce the first
+ten rounds exactly.
+
+We average equally over three reference positions, four starts and
+16 matched streams (seed 42) and then over five workloads. Each
+trajectory's forwarding rate divides the count of unaltered strategic
+answers by its valid strategic inputs over the indicated period.
+Withholding a valid input counts against forwarding. Delivered
+accuracy includes all questions, warm-up and exploration. We use
+the same tie and failure treatment as in the main replay. There are
+only five distinct workloads. The 960 trajectories per rule share
+responses and do not provide 960 independent replications.
+
+\subsection{Prospective trial protocol}\label{app:prospective}
+
+\paragraph{Assignment and timing.}
+Before submitting any of the 256 questions to an endpoint, we recorded
+the protocol, outcome, spending rule, controller code and assignment
+digest. This was an internal commitment, without external registration.
+The sampling code starts from the same MMLU-Pro revision and excludes
+1,716 identifiers, including the entire earlier assignment list,
+together with matching normalized text. It restricts the pool to ten
+options and filters potentially sensitive content by keywords.
+Each batch contains one item each from business, mathematics, psychology
+and economics, in shuffled order. The filter and subject restriction
+change the question distribution. We cannot rule out benchmark exposure
+during model training.
+
+Seed 42 fixes the eight disjoint workloads, option order, anonymous
+request slots and controller random streams. Each workload assigns the
+four rules to slots by an independent random permutation. We interleave
+the slots within rounds. Every played assignment uses a separate request,
+even when two arms have the same model, question and setting.
+Providers may cache input tokens. Neither voter sees the other's
+current decision, another treatment's history, the current audit flag
+or any correctness feedback. The scorer records both decoded reports
+before querying a reference. A controller updates only from its own
+cost and the payoff table at its chosen setting. The two voters can
+choose different settings and change their maps independently.
+A new workload resets all policies. Each of the four starts in
+Sect.~\ref{app:joint_learning} occurs twice. Within a workload the
+adaptive rules share their initial conditions, exploration draws
+and audit draws. As in the short replay, each learner first visits
+both settings in random order. Subsequently it explores with probability
+0.2. All adaptive rules use $r=32$ and the same centered feedback
+as in the random-check replay.
+
+\paragraph{Model configurations.}
+The voter models are Kimi K2.6 and Kimi K3, both served by Runpod.
+We request reasoning effort \texttt{none} at temperature 0.6 or
+\texttt{high} at temperature 1, with a 512-token output cap throughout.
+The reference is GLM-5.3 with temperature zero and the same cap.
+After testing endpoint compatibility, four artificial questions
+yielded mean completion lengths of 4 and 183.5 tokens for K2.6 and
+7 and 76 for K3. All 16 pilot answers were parseable. The settings
+change more than reasoning effort. These two voters also share a model
+family. The trial measures the response of the software controllers
+given those services.
+
+The prompt requests only an uppercase option letter. We require
+normal completion and accept a single letter A through J ignoring
+case, bold markers, surrounding parentheses, a final period and an
+optional answer or final-answer prefix. We keep truncations, failures
+and other unparseable outputs as missing. There are no retries.
+The first voter batch used synchronous requests. To reduce waiting
+time we subsequently submitted jobs and retrieved their results by
+identifier. The model configurations and spending rule stayed fixed.
+
+\paragraph{Allowance and evaluation.}
+Before a batch we reserve prompt bytes plus 1,024 input tokens
+and the entire output cap per call, including a possible check
+whenever the rule uses checks. Input and output prices in dollars
+per million tokens were $(0.95,4)$, $(3,15)$ and $(0.77,2.42)$ for
+K2.6, K3 and GLM respectively. We release unused reservations after
+settlement, charge reported costs and keep the full reservation for
+missing meters. Each rule stops for the workload when the next batch
+cannot be reserved within \$0.15. Unused funds do not transfer.
+Incentive payments are scores, separate from the inference allowance.
+
+Accuracy divides by all 32 questions per workload. An unserved
+question or an empty ballot earns zero. A sole valid vote decides.
+We integrate a uniform tie exactly, so when both votes are valid
+the expected credit equals mean individual correctness. We also
+record the realized seeded tie draw. The primary contrast is the
+mean of the eight paired workload differences between private and
+original labels with peer payment on unchecked batches. Under the
+sharp null and no interference across request slots, swapping the
+two assignments independently in each workload gives $2^8$
+equally likely allocations conditional on the other two rules.
+The two-sided test compares the absolute mean difference with all
+256 allocations, including ties. Shared service conditions and
+input caching can limit this interpretation. Other contrasts are
+descriptive. Eight workloads offer little precision for small effects.
+
+\paragraph{Attempts, failures and spending.}
+The trial issued 1,920 voter and 140 reference requests, excluding
+engineering probes. We obtained 1,732 valid letters. Of the remaining
+328 requests, 157 reached the output cap, 161 returned no parseable
+letter without a length stop despite normal service completion, and ten
+had no final metered response at collection. The 2,050 reported charges
+totaled \$1.78025. With missing charges reserved, the amount booked
+was \$1.88599. Nine of 32 rule--workload combinations stopped before
+the last round because the next batch reservation exceeded the
+remaining allowance. For the private, ordinary and check-only rules,
+the respective numbers of checked batches were 12, 11 and 12.
+The first two workloads received no checks in any arm.
+
+K2.6 produced valid letters on 601 of 776 minimum-setting attempts
+and 75 of 184 high-setting attempts. K3 did so on 699 of 708 and
+220 of 252. Metered mean output lengths rose from 31 to 428 tokens
+for K2.6 and from 8 to 190 for K3. The cap sharply limits what the
+experiment can say about the quality of completed high-effort reasoning.
+All means in the article's first live-trial table weight workloads equally.
+The alternative seeded tie draw gave accuracies of 39.06\%, 33.20\%,
+35.94\% and 75.78\% in table order. For the private and ordinary peer
+rules, mean forwarding among valid inputs rose from 38.77\% and
+38.63\% in rounds 1--4 to 47.44\% and 46.81\% in rounds 5--8.
+The full audit, performed before scoring against the keys, reconstructed
+the settings, maps, decoded reports, checks, charges and stopping decisions.
+
+\subsection{Matched caps and a second live trial}\label{app:cap}
+
+\paragraph{Sampling and timing.}
+These studies used the same MMLU-Pro revision, prompt, parser, service
+prices and seed as the first trial. The assigned questions exclude
+earlier logged items by identifier and normalized text, including
+assignments left unserved. All 768 items in the matched panel were
+excluded from the second trial. These checks do not exclude related
+templates, exposure during pretraining or errors in the benchmark.
+We measure agreement with the displayed answer key. Neither the
+controllers nor the payment code received that key. We fixed the two
+protocols locally before their respective requests. We had seen some
+costs and completion statuses from the panel when planning the second
+trial. Both response ledgers and the controller histories were fixed
+before either study was evaluated.
+
+\paragraph{Matched requests.}
+Each of 16 workloads has 12 batches of four questions, one per
+subject as in the first trial. For each question we bought a minimum
+configuration and two high configurations from each voter, plus a
+single GLM reference. The two high requests differ only in the output
+limit. Within each workload one fair coin assigned the two limits to
+two request slots for both voters. We independently shuffled the seven
+slots within each item. The two caps share the minimum responses.
+Each controller reads only the cells it selected and receives
+feedback only for its own past choices. GLM enters this feedback only
+on the common 20\% check stream. The replay has a fixed horizon, with
+no stopping for cost. It compares reporting rules on the same
+realizations. Adding their replay costs would count the same requests
+repeatedly.
+
+We crossed every workload with all four rules from the first trial,
+its four starting conventions, and exact identity. Under the paired
+start each voter maps adjacent pairs to their first member and
+perturbs two randomly selected rows, as before. Let $D_{cs}$ denote
+accuracy with forwarding imposed on the played calls minus accuracy
+with the actual reports, for cap $c$ and start $s$. For private codes
+the prespecified workload contrast was
+\[
+  (D_{3072,\mathrm{pair}}-D_{3072,\mathrm{id}})
+  -(D_{512,\mathrm{pair}}-D_{512,\mathrm{id}}).
+\]
+We averaged the first 12 workloads and compared the absolute mean
+with all $2^{12}$ independent within-workload sign swaps, counting
+ties. Under no interference the sharp null is that the cap leaves
+each slot's between-start loss difference unchanged. The test does
+not assess whether the mean interaction in a wider population is
+zero. Four additional workloads were budget-dependent and descriptive.
+All starts, rounds and settings remain in the replication package.
+
+For the empirical game we use all reference calls. For signal
+indicator matrices $X,Y$ with four rows per batch and zero rows for missing
+responses, the pair matrix is the mean over batches of
+$X^\top(I-\mathbf{1}\mathbf{1}^\top/4)Y/3$. Thus the subtraction uses
+other questions in the same batch, just as in the payments. We apply
+the article's reference-weight criterion to these matrices separately for each
+cap. The resulting thresholds concern a uniform draw from the recorded
+batches. This calculation requires no answer key.
+
+\paragraph{Second live trial.}
+We reserved eight new workloads of 16 batches, each with three
+mathematics questions and one economics question. After inspecting the candidate list we excluded questions with
+repeated option text or words beginning with \emph{projectile} or
+\emph{cannon} in addition to the earlier screen.
+The remaining study allowance determined the number of complete
+workloads to assign before the first call. We took the longest prefix
+that provided at least \$0.40 to each of two rules per workload,
+dividing the allowance equally. Unused funds could not transfer between
+rules or workloads during play.
+
+Each workload independently assigned original and private peer
+payment to two slots. Each slot went first twice per model and batch
+while both were active. As before, each policy paid for its own
+requests and chose its settings and reports before each batch. Both
+voters began by forwarding. Minimum and reference calls retained a
+512-token cap, while high calls allowed 3,072. We kept the first
+trial's check, learning and reservation rules. The primary comparison
+was the paired difference in accuracy on all 64 assigned items,
+including unserved items as errors. We enumerated all workload-level
+slot swaps as in the first trial. The two trials address different
+conditions and we report them separately.
+
+Only after locking the adaptive trajectories did we use residual
+funds to measure direct forwarding with fresh requests. We reserved
+paired calls in assignment order, first at minimum and then at high.
+Comparisons between these configurations use their common prefix.
+Further service checks followed a fixed priority order until the next
+request could no longer be reserved. These observations describe
+service quality. They do not form randomized policy arms.
+
+\paragraph{Costs and independent controls.}
+The matched panel used 5,376 requests. Reported costs totaled
+\$13.03051 and the booked amount was \$13.24516. The 11 missing
+meters all occurred in the extension. The second trial used 976
+requests, including 72 reference calls. Five lacked meters.
+Reported and booked costs were \$2.31459 and \$2.45000. Private
+and original rules switched settings 25 and 16 times after warm-up.
+They served 156 and 160 of the first 160 questions, respectively,
+then 44 and 92 of the last 160. The minimum possible two-sided
+randomization $p$-value with five pairs is $2/32$.
+
+After play, direct minimum inference answered all 320 items with
+75.16\% accuracy for \$0.31632. The budget accommodated high
+inference on the first 141. On those items, the two high-setting
+voters delivered 90.43\% versus 72.70\% at minimum. One high request
+lacked a meter. There was no funding for a pair at 8,192 tokens.
+A GLM-only diagnostic covered the first 166 questions at 85.54\%.
+No final repeatability call fit. These controls used 1,088 requests,
+with \$2.03574 reported and \$2.08626 booked. Their coverage depends
+on acquisition cost. We use them descriptively.
+
+Two additional diagnostics followed inspection of the outcomes.
+The first removes the charge for missing meters only at the
+affordability comparison for the first refused batch, leaving
+earlier feedback unchanged. The second applies the same live
+allowance to the matched panel with two options after a refusal.
+Stopping scores zero for the remaining items. The alternative
+uses both minimum calls directly and makes no further checks,
+while still reserving each new batch before attempting it.
+
+\clearpage
+\subsection{Reporting menus and payment on checks}\label{app:sensitivity}
+
+We reused the 12 core workloads in Sect.~\ref{app:cap} after inspecting
+the outcomes. We first explored cyclic shifts alone, then allowed
+retaining the initial map or withholding all reports.
+Table~\ref{tab:menus_all} gives descriptive results for this larger menu.
+
+\paragraph{Map choice.}
+Each voter tries each setting once with its initial map.
+The unrestricted learner then optimizes each row separately, allowing
+withholding. The restricted learner scores each whole map by summing its entries
+in the cumulative feedback matrix for that setting. For input labels
+numbered from zero, its alternatives in tie order are the starting map,
+$z\mapsto(z+h)\bmod 10$ for $h=0,\ldots,9$, then withholding on every
+input. Withholding scores zero. Each voter uses only its own earlier
+feedback. It multiplies the maximum cumulative score by the reward
+scale, subtracts cumulative inference cost and divides by visits to
+that setting. The usual exploration draws and preference for minimum
+in a setting tie remain unchanged. Consequently the restriction can
+change both reporting and inference.
+
+\paragraph{Payments and stopping.}
+Each menu uses the five payment rules in Table~\ref{tab:menus_all}.
+The two peer rules use $p=.2$ and $r=32$. Check-only rules use
+original labels and pay zero on unchecked batches. Checking every
+batch uses $r=32$. Two limits, two starts and two spending rules
+give $2\cdot2\cdot2\cdot(2\cdot5+1)=88$ rows including direct minimum.
+All runs share random draws from seed 42.
+
+The fixed horizon retains all 12 batches. In the budgeted replay,
+each policy starts each workload with \$0.45385884. Before each
+batch it reserves both voters' selected requests and, for adaptive
+policies, the possible reference calls before the check draw. If the
+reservation exceeds the remaining budget the workload ends. Otherwise
+we charge only the calls used, with the original metering convention.
+All choices and stopping points are fixed before loading the answer
+keys. Unserved items earn zero and ties receive fractional credit.
+The file \texttt{expected/sensitivity.csv} in the replication package
+records credit in each workload, service, inference use and cost.
+The same underlying calls support many rows, so costs across rows
+cannot be added to estimate collection expenditure.
+
+\begin{table}[!htbp]
+\centering
+\caption{Accuracy (\%) on all assignments. At 512 tokens every
+policy serves all questions under both spending rules. The 3,072-token
+columns give fixed and budgeted results from identity and paired
+starts. The check-only rows use the indicated reward at a 20\% check
+rate. The last adaptive rule checks every batch.}
+\label{tab:menus_all}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{512, both} & \multicolumn{2}{c}{3,072, full} & \multicolumn{2}{c}{3,072, budget}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Menu & Payment & Id. & Pair & Id. & Pair & Id. & Pair\\
+\midrule
+Full & Private & 69.44 & 36.02 & 75.95 & 38.37 & 66.84 & 34.81\\
+& Original & 70.05 & 39.58 & 76.39 & 42.53 & 68.49 & 35.16\\
+& Checks, 32 & 75.87 & 43.92 & 79.43 & 46.96 & 74.91 & 44.10\\
+& Checks, 160 & 75.87 & 43.92 & 79.60 & 47.05 & 74.39 & 43.58\\
+& Always & 73.87 & 55.30 & 80.99 & 61.55 & 66.84 & 49.22\\
+\midrule
+Restricted & Private & 75.52 & 53.47 & 81.16 & 59.72 & 67.62 & 44.36\\
+& Original & 74.13 & 51.48 & 81.34 & 54.51 & 67.62 & 42.36\\
+& Checks, 32 & 76.82 & 57.12 & 80.99 & 60.76 & 76.39 & 56.94\\
+& Checks, 160 & 76.82 & 57.12 & 81.16 & 60.94 & 75.87 & 56.42\\
+& Always & 76.91 & 69.27 & 83.85 & 76.04 & 63.11 & 55.30\\
+\midrule
+Both & Direct minimum & 77.17 & 77.17 & 77.17 & 77.17 & 77.17 & 77.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Which settings changed during live inference?}
+\label{sec:live_pilot}
+
+Controllers forwarded all answers on 525 MMLU-Pro questions disjoint
+from the response bank. We used five workloads of 105.
+In each workload, GPT-5 nano, Qwen3.5 Flash and DeepSeek V4.1 Flash each
+selected one setting per round for 15 rounds of seven questions.
+Five methods made separate API requests on the same questions, including
+when they chose identical settings. The 7,875 attempts yielded 7,706
+valid answers, 158 invalid answers and 11 failures of unknown completion.
+All assignments remained in the analysis.
+
+\paragraph{Decisions and feedback.}
+We fixed the protocol before collection. Each adaptive treatment used a separate controller per model running \href{https://doi.org/10.1137/S0097539701398375}{EXP3 (Auer et al., 2002)}, starting at uniform weights with
+exploration $\gamma=0.2$. Excess agreement used fixed denominators, raw
+agreement used only same-question matches, and flat payment set the
+score to zero. After each round the chosen setting supplied scalar
+utility $U=32\widehat q-\widehat c$, using mean kilotoken cost with upper
+bounds for missing meters. For $K$ settings and sampling probability
+$P(a)$, the selected log weight decreased by
+$\gamma(32-U)/[K P(a)(64+C_{\max})]$, where $C_{\max}$ bounds mean
+round cost per call in kilotokens. The adaptive methods shared a uniform
+draw per model and round, using seeds 42--46 across workloads.
+Two fixed policies always chose the lowest or highest setting. Answer
+keys entered only after collection.
+
+\begin{table}[htbp]
+\centering
+\caption{Live inference across five workloads. Accuracy counts all assigned
+questions. The cost column reports mean conservative inference charges
+per workload at the primary \$1 allowance, excluding agent payments.
+The secondary \$0.25 allowance uses the same collected trajectories.}
+\label{tab:live_pilot}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Accuracy at \$1 & Cost (\$) & Accuracy at \$0.25 \\
+\midrule
+Excess agreement & 83.81\% & 0.303 & 59.81\% \\
+Raw agreement    & 83.62\% & 0.300 & 61.90\% \\
+Flat payment     & 84.00\% & 0.309 & 56.57\% \\
+Fixed minimum    & 82.29\% & 0.085 & 82.29\% \\
+Fixed maximum    & 84.19\% & 0.569 & 34.86\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Delivered accuracy.}
+For each allowance we retained the longest prefix in fixed question
+and model order for which prior charges plus the next call's reservation
+fit. Unknown charges retained their full reservations. Each question
+required all three attempts. Plurality over valid answers broke ties
+toward the smallest label. Questions with no valid vote or incomplete
+service counted as incorrect. The offline audit reproduced the recorded scores, utilities and chosen-action probabilities for all 1,125 decisions. Every method completed every workload at
+\$1. At \$0.25 excess agreement completed 70.7\% of questions, while
+fixed minimum completed all of them (Table~\ref{tab:live_pilot}).
+
+\paragraph{How much behavior changed.}
+Excess agreement differed from raw agreement on $(0,2,1,0,0)$ of 45
+settings per workload and from flat payment on $(0,0,0,2,1)$, just
+$3/225$ choices in each comparison. At \$1 the corresponding differences
+in correct answers were $(0,0,1,-1,1)$ and $(-2,1,0,-2,2)$.
+Excess agreement thus gained one answer over raw agreement and lost
+one to flat payment. Separate requests can differ at identical settings.
+Five paired workloads at one reward scale cannot establish equivalence.
+Because reporting was fixed, this trial cannot measure how often
+agents learn to merge answers.
+
+\end{document}

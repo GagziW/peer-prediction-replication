@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "workloads": 8,
+  "rounds": 8,
+  "batch": 4,
+  "assigned": 32,
+  "trial_sha256": "a42094ab51d47ced9209c3db72990769d6010d96df76330aef236a3ea9a7cfc0",
+  "labels_sha256": "58f7397b37e783823d4e04b9640c979276e68558dec3d620b6f8a4ee03259bb1",
+  "verified_settlements": 240,
+  "primary": "private minus ordinary on delivered accuracy. Other comparisons are descriptive.",
+  "inference": "Exact paired swaps for the sharp null conditional on independently randomized slots within workloads, the other assignments and no interference.",
+  "contrasts": {
+    "ordinary": {
+      "mean_delta": 0.046875,
+      "wins": 6,
+      "ties": 0,
+      "losses": 2,
+      "by_start": {
+        "near_truth": 0.0859375,
+        "near_pairs": 0.0,
+        "permutations": 0.046875,
+        "iid": 0.0546875
+      },
+      "swap_assignments": 256,
+      "at_least_as_extreme": 14,
+      "exact_two_sided_p": 0.0546875
+    },
+    "audit": {
+      "mean_delta": 0.009765625,
+      "wins": 5,
+      "ties": 0,
+      "losses": 3,
+      "by_start": {
+        "near_truth": 0.03125,
+        "near_pairs": -0.0703125,
+        "permutations": -0.0078125,
+        "iid": 0.0859375
+      }
+    },
+    "minimum": {
+      "mean_delta": -0.392578125,
+      "wins": 0,
+      "ties": 0,
+      "losses": 8,
+      "by_start": {
+        "near_truth": -0.09375,
+        "near_pairs": -0.3984375,
+        "permutations": -0.6015625,
+        "iid": -0.4765625
+      }
+    }
+  },
+  "definitions": [
+    "Accuracy integrates uniform ties. Unserved and no-valid questions earn zero. Tie_broken uses the realized seeded draw. Forced holds settings and inputs fixed.",
+    "Rates are fractions. Summary rows are equal-workload means, including means of counts and booked USD. Undefined ratios are blank and excluded from means.",
+    "Coverage counts served questions. Vote coverage requires a valid reported vote.",
+    "Forwarding counts unchanged valid inputs. Early and late span rounds 1-4 and 5-8.",
+    "High is setting 1. Post measures begin in round 3. Switches compare with the preceding played setting. Greedy switches compare adjacent post-warm-up prescriptions.",
+    "Reward changes count nonexploration choices different from minimizing observed mean cost at the same history. They do not reconstruct an alternative learning path.",
+    "Changed rows compare played maps to initialization. Changed inputs count post-warm-up valid inputs whose actual report differs from the initial rule using the same keys.",
+    "Initial map accuracy reuses the actual settings, inputs and keys in every batch. It changes only reporting and does not model any subsequent policy response.",
+    "Matched post decisions and differing actions are paired counts after warm-up over rounds served in both arms.",
+    "Minimum always plays 0 and identity. Its start indexes the matched workload only.",
+    "Deltas are private minus comparator. Conditional ratios require both observations."
+  ]
+}

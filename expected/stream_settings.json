@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "inputs": {
+    "online_protocol.json": "ef1dbfa7ef5a6ff40e4412bdc4f09c572c74a21d9bd8dd515ce27dd835de2c4b",
+    "audited_assignments.csv": "0501053c7ac77c7eb080c12f2476edbb6620536eea316c01d3afd92517130d08"
+  },
+  "source": "089cea40724a91d242c732a1fd1e7ddccd955232",
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "api_calls": 0,
+  "dataset": "September MMLU-Pro online pilot, 525 protocol-ordered question hashes",
+  "methods_reference_weight": {
+    "equal": 0.5,
+    "weighted": 0.8,
+    "reference": 1.0,
+    "private": 0.5
+  },
+  "private_codes": [
+    "private"
+  ],
+  "workload_count": 5,
+  "rounds": 15,
+  "batch": 7,
+  "random_streams": 16,
+  "starts": [
+    "near_truth",
+    "near_pairs",
+    "permutations",
+    "iid"
+  ],
+  "reward": 32,
+  "exploration": 0.2,
+  "models": [
+    "gpt-5-nano",
+    "qwen3.5-flash",
+    "deepseek-v4.1-flash"
+  ],
+  "native_max_indices": [
+    3,
+    4,
+    1
+  ],
+  "fixed_calls": 3150,
+  "profiles": 3840,
+  "prefix_rounds_verified": 10,
+  "units": "Rates are fractions. Upper kTok per task, accounted USD per workload.",
+  "reported_periods": "Early rounds 1-5 and late rounds 11-15. All rounds count in accuracy.",
+  "summary": "Equal-weight trajectory means. Five disjoint workloads, 16 paired streams.",
+  "coding": "Actions 0/1=min/max. Row digits A-J=0-9. A dash means withheld or missing.",
+  "timing": "Protocol replay order only. No raw timestamps available.",
+  "terminal": "Greedy prescription after round 15, never scored retrospectively."
+}

@@ -1,0 +1,23 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[x=1.5cm,y=3.45cm,font=\sffamily\scriptsize]
+\definecolor{navybar}{RGB}{30,69,101}
+\definecolor{tealbar}{RGB}{4,113,102}
+\foreach \level/\labeltext in {0/0,0.25/25,0.5/50,0.75/75,1/100}{
+  \draw[black!14] (0,\level)--(5.14,\level);
+  \node[anchor=east] at (-.04,\level) {\labeltext\%};
+}
+\foreach \j/\k in {0/2,1/4,2/8,3/16,4/32,5/64}{
+  \node[anchor=north] at (\j,-.025) {\k};
+  \fill[navybar] (\j,{\k/(\k+1)}) circle[radius=2pt];
+  \fill[tealbar] ([shift={(-1.85pt,-1.85pt)}]\j,{1/\k}) rectangle ++(3.7pt,3.7pt);
+}
+\draw[navybar,thick] plot[domain=0:5,samples=60] (\x,{2^\x*2/(2^\x*2+1)});
+\draw[tealbar,thick,dashed] plot[domain=0:5,samples=60] (\x,{1/(2^\x*2)});
+\node[anchor=west,navybar] at (2.65,.795) {\bfseries Payment retained};
+\node[anchor=west,tealbar] at (2.65,.175) {\bfseries Accuracy ceiling};
+\node[anchor=north] at (2.5,-.129) {Number of cells $k$ among $k^2$ answers};
+\end{tikzpicture}
+\end{document}

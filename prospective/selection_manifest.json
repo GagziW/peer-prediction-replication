@@ -1,0 +1,63 @@
+{
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "split": "test",
+  "dataset_arrow_sha256": "4c741944e3b53719b433be6e7916e4ab9e8ff33f70e9c365614b4e317c0476bb",
+  "archive_sha256": "16bcdda3a3cf9b4f724cd5b282eeaaf016fc19ebdd6ace46feb30dd7d280cb87",
+  "prior_assignment_hash": "4c5362194d323fcde13943acefaffb26afc058e53e00d0fc0a03a770afd80ffe",
+  "seed": 42,
+  "subjects": [
+    "business",
+    "math",
+    "psychology",
+    "economics"
+  ],
+  "workloads": 8,
+  "rounds": 8,
+  "batch": 4,
+  "task_count": 256,
+  "source_revision": "2835e8dcf65b0db241851aea90e98eabffc74faa",
+  "script_sha256": "623201a9e62c96a93750603f23cf688874a846d972ab3684a8310308c5150687",
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "pyarrow": "24.0.0",
+  "task_assignment_hash": "d2d3dd06964922eb6e4010786aefb680e600745ec2d01f5b8dfaec48da0242a2",
+  "tasks_file_sha256": "aa69cb13c8269dbb26210cbcf0e0d491e30675d106d1fade16408c7cb71a737f",
+  "evaluation_file_sha256": "58f7397b37e783823d4e04b9640c979276e68558dec3d620b6f8a4ee03259bb1",
+  "screening": "Subject restriction and lexical screen on questions and options. Review masked prompts before use.",
+  "normalize": "Casefolded collapsed whitespace plus NFKC alphanumeric deduplication",
+  "selection": "Seed 42 shuffle within subjects, random subject order per round, September option permutation",
+  "api_calls": 0,
+  "archived_ids": 294,
+  "september_tasks": 1330,
+  "manual": [],
+  "extra_sources_sha256": {
+    "3b1ed66ec201442df7e811932ec44b4044641370f013356325eb24210ce0d371": 150,
+    "a569a60688bcfb008f2ef31dece8019e4bc625c59fca8522040b6d85c085c218": 150,
+    "822bbbccd726a1c5af3d99a5cd9ab21d891e7e36e27b0d9b54f4e484003aa2b2": 150,
+    "228f7bb3d3a3caf0e483b86e32f425274c42544ddbde380745f8c692ff921686": 150,
+    "642f065626355e1cdbf8cb8d793b38c703d892b6c40bea383bdfce3eac83eab3": 150,
+    "70b7c973a12899c59604ce9900c52ac6e056fbce39aa7823d3cc13a79c3d174c": 150,
+    "68c4ec41a7e9e4c716b4bc2de467e9240c75c8aec209464219e4e65922817c20": 150,
+    "32833e902150b8140bb6bc56e81f98d43b2385a1b24aedecc2e09533137d69af": 99,
+    "77ddcc57500b8ef2a22c2065cebf005cedcc95106fc755a10fa0b00a8b0987fe": 150,
+    "a8082acf91ce80b9641dc9b2fd7b5a4f3d83e5224ccd04c381cb7996a62dd0fb": 150,
+    "0cce32149870e9a1f990b048bad9df9385d85b8d3247cea23d967e249f07989b": 65,
+    "3c469307bb7aa8d0e620373a87b84dd65788860de928b7985d09568eb5defd67": 50,
+    "51d5be689126aa2bb800f8e957ae9353f2b58d0057341e1fab8dedd21179bb53": 131
+  },
+  "conservative_prefix": 400,
+  "excluded_ids": 1716,
+  "excluded_normalized_questions": 1714,
+  "eligible": {
+    "business": 261,
+    "math": 1082,
+    "psychology": 258,
+    "economics": 473
+  },
+  "exclusions_by_reason": {
+    "previous_or_duplicate": 782,
+    "format": 486,
+    "screen": 440
+  }
+}

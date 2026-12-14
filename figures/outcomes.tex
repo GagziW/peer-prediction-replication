@@ -1,0 +1,31 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
+\definecolor{navybar}{RGB}{30,69,101}
+\definecolor{tealbar}{RGB}{4,113,102}
+\foreach \x/\lab in {0/{Near identity},2.15/{Near pairs},4.30/{Permutation},6.45/{Random}}{
+  \node[anchor=south] at (\x+0.93,0.24) {\bfseries \lab};
+}
+\foreach \y/\str in {0/{Original},-.47/{Centered},-.94/{Shared codes},-1.41/{Private codes},-2.14/{Fixed peer},-2.61/{Fixed + private}}{
+  \node[anchor=east] at (-.12,\y) {\str};
+  \foreach \x in {0,2.15,4.30,6.45}
+    \fill[black!8] (\x,\y-.105) rectangle (\x+1.06,\y+.105);
+}
+\draw[black!35] (-2.4,-1.78) -- (8.4,-1.78);
+\foreach \y/\den/\col/\numbers in {
+ 0/16/navybar/{15,0,0,0},
+ -.47/16/navybar/{15,0,0,0},
+ -.94/16/navybar/{13,0,0,0},
+ -1.41/16/tealbar/{16,16,4,4},
+ -2.14/96/navybar/{94,0,0,1},
+ -2.61/96/tealbar/{96,96,96,96}}{
+  \foreach \val [count=\ii from 0] in \numbers{
+    \pgfmathsetmacro{\xx}{2.15*\ii}
+    \fill[\col] (\xx,\y-.105) rectangle ({\xx+1.06*\val/\den},\y+.105);
+    \node[anchor=west,inner sep=0pt] at (\xx+1.14,\y) {\val/\den};
+  }
+}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=11pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,xcolor,microtype}
+\definecolor{navy}{RGB}{30,69,101}
+\definecolor{teal}{RGB}{3,110,99}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{minipage}{28.7cm}
+\sffamily
+{\color{navy}\Large\bfseries High effort and lost information in peer prediction for language model agents}\hfill
+{\small Leon Witt \enspace $\cdot$ \enspace Lucy Klinger}\par
+\vspace{5pt}
+{\color{teal}\hrule height .7pt}
+\vspace{11pt}
+\begin{minipage}[t]{.446\linewidth}
+  {\large\bfseries\color{navy}1\quad What reaches the requester?}\par\smallskip
+  \includegraphics[width=\linewidth]{overview.pdf}\par
+  \smallskip\small
+  In the symmetric examples, agents can earn almost the full reward while losing most distinctions. With equal positive signal surplus, forwarding is uniquely optimal above the thresholds in B. Neither live comparison in C is conclusive.
+\end{minipage}\hfill
+\begin{minipage}[t]{.518\linewidth}
+  {\large\bfseries\color{teal}2\quad How agents learn from peer payments}\par\medskip
+  Two voters independently commit to a setting and a reporting map for each new batch. The requester observes their decoded reports. The answer key enters only when measuring accuracy.\par\medskip
+  \includegraphics[width=\linewidth]{workflow.pdf}\par\medskip
+  {\bfseries\color{teal}What private codes change}\par\smallskip
+  With ordinary labels, both controllers can map B to A. With private codes, a different random permutation hides the meaning of each letter for each voter and question. The scorer encodes the answer, applies the chosen map and decodes the report.\par\medskip
+  {\bfseries\color{teal}Why coverage matters}\par\smallskip
+  In trial 2 the two rules differed by half a correct answer on 196 shared attempts. The private rule attempted 52 fewer questions. Unserved questions earned zero credit.
+\end{minipage}
+\end{minipage}
+\end{document}

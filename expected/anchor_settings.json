@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "reward": 32,
+  "rounds": 200,
+  "batch": 28,
+  "streams": 16,
+  "exploration": 0.2,
+  "code_draws": 128,
+  "anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "policy": "One existing model at minimum native setting with unchanged reports",
+  "population": "Five learning agents plus one fixed peer in scoring and voting",
+  "indices": "Zero-based model indices in reanalysis.json, cost includes fixed peer",
+  "pooling": "Equal weight on all six reference choices, with paired random streams",
+  "identity": "All five adaptive agents copy all ten input rows in the terminal policy",
+  "uncertainty": "Monte Carlo SE from evaluation keys only, conditional on frozen policies",
+  "api_calls": 0
+}

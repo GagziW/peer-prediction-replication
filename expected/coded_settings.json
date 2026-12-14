@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "reward": 32,
+  "rounds": 200,
+  "batch": 28,
+  "streams": 16,
+  "exploration": 0.2,
+  "code_draws": 128,
+  "controls_verified": 384,
+  "code_se": "Monte Carlo SE from evaluation keys only, conditional on frozen policies",
+  "feedback": "Realized coefficient tables by local input and output at the played setting",
+  "pairing": "Training streams paired across starts and arms. Shared uses first agent's keys.",
+  "ordinary": "Original fixed-assignment score, no codes",
+  "centered": "Centered score, no codes",
+  "shared": "Centered score, fresh shared permutation per task",
+  "private": "Centered score, independent fresh permutations per task and agent",
+  "api_calls": 0
+}

@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "exhaustive_max_error": 1.3877787807814457e-17,
+  "bootstrap_draws": 2000,
+  "simultaneous_private_20_critical": 0.06115024892234697,
+  "joint_pair_radius": 0.08916702082447854,
+  "n_pairs": 163,
+  "min_pair_lower": 0.2637942444296035
+}

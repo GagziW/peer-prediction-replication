@@ -1,0 +1,199 @@
+[
+  {
+    "name": "gpt-5-nano",
+    "id": "gpt-5-nano-2025-08-07",
+    "backend": "openai",
+    "input_per_m": 0.05,
+    "output_per_m": 0.4,
+    "actions": [
+      {
+        "name": "minimal",
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "low",
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "medium",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "high",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_output": 16384
+      }
+    ]
+  },
+  {
+    "name": "claude-haiku-4-5",
+    "id": "claude-haiku-4-5-20251001",
+    "backend": "anthropic",
+    "input_per_m": 1.0,
+    "output_per_m": 5.0,
+    "actions": [
+      {
+        "name": "off",
+        "max_output": 6144
+      },
+      {
+        "name": "think1024",
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        },
+        "max_output": 6144
+      },
+      {
+        "name": "think1536",
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1536
+        },
+        "max_output": 6144
+      },
+      {
+        "name": "think2048",
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 2048
+        },
+        "max_output": 6144
+      }
+    ]
+  },
+  {
+    "name": "qwen3.5-flash",
+    "id": "qwen/qwen3.5-flash-02-23",
+    "backend": "openrouter",
+    "provider": "alibaba",
+    "input_per_m": 0.065,
+    "output_per_m": 0.26,
+    "actions": [
+      {
+        "name": "off",
+        "reasoning": {
+          "enabled": false
+        },
+        "max_output": 8192
+      },
+      {
+        "name": "think512",
+        "reasoning": {
+          "max_tokens": 512
+        },
+        "max_output": 8192
+      },
+      {
+        "name": "think1024",
+        "reasoning": {
+          "max_tokens": 1024
+        },
+        "max_output": 8192
+      },
+      {
+        "name": "think2048",
+        "reasoning": {
+          "max_tokens": 2048
+        },
+        "max_output": 8192
+      },
+      {
+        "name": "think4096",
+        "reasoning": {
+          "max_tokens": 4096
+        },
+        "max_output": 8192
+      }
+    ]
+  },
+  {
+    "name": "gpt-oss-20b",
+    "id": "openai/gpt-oss-20b",
+    "backend": "openrouter",
+    "provider": "darkbloom/fp8",
+    "input_per_m": 0.018,
+    "output_per_m": 0.09,
+    "actions": [
+      {
+        "name": "low",
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "medium",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "high",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_output": 16384
+      }
+    ]
+  },
+  {
+    "name": "deepseek-v4.1-flash",
+    "id": "deepseek-flash",
+    "backend": "deepseek",
+    "input_per_m": 0.3,
+    "output_per_m": 1.2,
+    "actions": [
+      {
+        "name": "off",
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "on",
+        "thinking": {
+          "type": "enabled"
+        },
+        "max_output": 16384
+      }
+    ]
+  },
+  {
+    "name": "seed-2.0-mini",
+    "id": "bytedance-seed/seed-2.0-mini",
+    "backend": "openrouter",
+    "provider": "seed/fp8",
+    "input_per_m": 0.1,
+    "output_per_m": 0.4,
+    "actions": [
+      {
+        "name": "off",
+        "reasoning": {
+          "enabled": false
+        },
+        "max_output": 16384
+      },
+      {
+        "name": "on",
+        "reasoning": {
+          "enabled": true
+        },
+        "max_output": 16384
+      }
+    ]
+  }
+]

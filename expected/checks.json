@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "absolute_tolerance": 1e-10,
+  "api_calls": 0,
+  "calibration": {
+    "deviations": 24,
+    "max_potential_error": 1.8207657603852567e-14,
+    "profiles": 28,
+    "max_direct_score_error": 1.8041124150158794e-16
+  },
+  "confirmation": {
+    "deviations": 24,
+    "max_potential_error": 3.9968028886505635e-15,
+    "profiles": 28,
+    "max_direct_score_error": 2.220446049250313e-16
+  },
+  "enumeration": {
+    "agents": 3,
+    "actions_per_agent": 2,
+    "valid_input_labels": 3,
+    "outputs_including_withholding": 11,
+    "maps_per_setting": 1331,
+    "comparison_count": 12,
+    "max_absolute_error": 7.105427357601002e-15
+  },
+  "archived_all_maximum": {
+    "identity": {
+      "mean_score": 0.6739339849837086,
+      "accuracy": 0.8076923076923077,
+      "max_direct_error": 3.3306690738754696e-16
+    },
+    "pair_merge": {
+      "mean_score": 0.5883067209034057,
+      "accuracy": 0.43131868131868134,
+      "max_direct_error": 2.220446049250313e-16
+    },
+    "two_cell": {
+      "mean_score": 0.36481796288426116,
+      "accuracy": 0.11538461538461539,
+      "max_direct_error": 1.6653345369377348e-16
+    },
+    "cyclic": {
+      "mean_score": 0.6739339849837087,
+      "accuracy": 0.013736263736263736,
+      "max_direct_error": 2.220446049250313e-16
+    },
+    "constant": {
+      "mean_score": 0.00198328375123959,
+      "accuracy": 0.07692307692307693,
+      "max_direct_error": 1.5005358067199381e-16
+    }
+  },
+  "status": "passed"
+}

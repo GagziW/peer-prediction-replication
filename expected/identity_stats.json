@@ -1,0 +1,467 @@
+{
+  "seed": 42,
+  "workloads": 5,
+  "assigned_per_workload": 64,
+  "pairs": [
+    {
+      "workload": 0,
+      "delta_half_points": -6,
+      "mean_delta": -0.046875,
+      "common_delta": 0.078125,
+      "forced_delta": -0.0703125,
+      "played_minus_forced_delta": 0.0234375,
+      "differential_delta": -0.125,
+      "matched_post_decisions": 10,
+      "differing_actions": 6,
+      "decomposition": {
+        "both_valid": {
+          "questions": 17,
+          "private": 15.5,
+          "ordinary": 14.0,
+          "forced_delta_credit": 0.5,
+          "delta_credit": 1.5,
+          "contribution": 0.0234375
+        },
+        "both_incomplete": {
+          "questions": 11,
+          "private": 7.5,
+          "ordinary": 4.0,
+          "forced_delta_credit": 3.0,
+          "delta_credit": 3.5,
+          "contribution": 0.0546875
+        },
+        "private_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "ordinary_only": {
+          "questions": 12,
+          "private": 0.0,
+          "ordinary": 8.0,
+          "forced_delta_credit": -8.0,
+          "delta_credit": -8.0,
+          "contribution": -0.125
+        },
+        "neither": {
+          "questions": 24,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.359375,
+      "ordinary_accuracy": 0.40625
+    },
+    {
+      "workload": 1,
+      "delta_half_points": -5,
+      "mean_delta": -0.0390625,
+      "common_delta": -0.1015625,
+      "forced_delta": 0.0078125,
+      "played_minus_forced_delta": -0.046875,
+      "differential_delta": 0.0625,
+      "matched_post_decisions": 14,
+      "differing_actions": 4,
+      "decomposition": {
+        "both_valid": {
+          "questions": 21,
+          "private": 12.0,
+          "ordinary": 16.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": -4.0,
+          "contribution": -0.0625
+        },
+        "both_incomplete": {
+          "questions": 15,
+          "private": 10.0,
+          "ordinary": 12.5,
+          "forced_delta_credit": -3.5,
+          "delta_credit": -2.5,
+          "contribution": -0.0390625
+        },
+        "private_only": {
+          "questions": 4,
+          "private": 4.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 4.0,
+          "delta_credit": 4.0,
+          "contribution": 0.0625
+        },
+        "ordinary_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "neither": {
+          "questions": 24,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.40625,
+      "ordinary_accuracy": 0.4453125
+    },
+    {
+      "workload": 2,
+      "delta_half_points": -43,
+      "mean_delta": -0.3359375,
+      "common_delta": -0.046875,
+      "forced_delta": -0.328125,
+      "played_minus_forced_delta": -0.0078125,
+      "differential_delta": -0.2890625,
+      "matched_post_decisions": 14,
+      "differing_actions": 8,
+      "decomposition": {
+        "both_valid": {
+          "questions": 21,
+          "private": 12.0,
+          "ordinary": 15.0,
+          "forced_delta_credit": -1.5,
+          "delta_credit": -3.0,
+          "contribution": -0.046875
+        },
+        "both_incomplete": {
+          "questions": 15,
+          "private": 11.5,
+          "ordinary": 11.5,
+          "forced_delta_credit": 2.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "private_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "ordinary_only": {
+          "questions": 28,
+          "private": 0.0,
+          "ordinary": 18.5,
+          "forced_delta_credit": -21.5,
+          "delta_credit": -18.5,
+          "contribution": -0.2890625
+        },
+        "neither": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.3671875,
+      "ordinary_accuracy": 0.703125
+    },
+    {
+      "workload": 3,
+      "delta_half_points": 4,
+      "mean_delta": 0.03125,
+      "common_delta": 0.03125,
+      "forced_delta": 0.015625,
+      "played_minus_forced_delta": 0.015625,
+      "differential_delta": 0.0,
+      "matched_post_decisions": 20,
+      "differing_actions": 7,
+      "decomposition": {
+        "both_valid": {
+          "questions": 37,
+          "private": 30.5,
+          "ordinary": 28.0,
+          "forced_delta_credit": 0.5,
+          "delta_credit": 2.5,
+          "contribution": 0.0390625
+        },
+        "both_incomplete": {
+          "questions": 11,
+          "private": 8.5,
+          "ordinary": 9.0,
+          "forced_delta_credit": 0.5,
+          "delta_credit": -0.5,
+          "contribution": -0.0078125
+        },
+        "private_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "ordinary_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "neither": {
+          "questions": 16,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.609375,
+      "ordinary_accuracy": 0.578125
+    },
+    {
+      "workload": 4,
+      "delta_half_points": -21,
+      "mean_delta": -0.1640625,
+      "common_delta": 0.046875,
+      "forced_delta": -0.234375,
+      "played_minus_forced_delta": 0.0703125,
+      "differential_delta": -0.2109375,
+      "matched_post_decisions": 20,
+      "differing_actions": 5,
+      "decomposition": {
+        "both_valid": {
+          "questions": 30,
+          "private": 22.0,
+          "ordinary": 20.5,
+          "forced_delta_credit": 0.5,
+          "delta_credit": 1.5,
+          "contribution": 0.0234375
+        },
+        "both_incomplete": {
+          "questions": 18,
+          "private": 13.5,
+          "ordinary": 12.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 1.5,
+          "contribution": 0.0234375
+        },
+        "private_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "ordinary_only": {
+          "questions": 16,
+          "private": 0.0,
+          "ordinary": 13.5,
+          "forced_delta_credit": -15.5,
+          "delta_credit": -13.5,
+          "contribution": -0.2109375
+        },
+        "neither": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.5546875,
+      "ordinary_accuracy": 0.71875
+    }
+  ],
+  "primary": "Private minus ordinary accuracy over all assigned questions.",
+  "inference": "Two-sided sharp-null slot swaps per workload assuming no interference.",
+  "delta_half_points": -71,
+  "mean_delta": -0.1109375,
+  "common_delta": 0.0015625,
+  "forced_delta": -0.121875,
+  "played_minus_forced_delta": 0.0109375,
+  "differential_delta": -0.1125,
+  "matched_post_decisions": 78,
+  "differing_actions": 30,
+  "decomposition": {
+    "both_valid": {
+      "questions": 126,
+      "private": 92.0,
+      "ordinary": 93.5,
+      "forced_delta_credit": 0.0,
+      "delta_credit": -1.5,
+      "contribution": -0.0046875
+    },
+    "both_incomplete": {
+      "questions": 70,
+      "private": 51.0,
+      "ordinary": 49.0,
+      "forced_delta_credit": 2.0,
+      "delta_credit": 2.0,
+      "contribution": 0.00625
+    },
+    "private_only": {
+      "questions": 4,
+      "private": 4.0,
+      "ordinary": 0.0,
+      "forced_delta_credit": 4.0,
+      "delta_credit": 4.0,
+      "contribution": 0.0125
+    },
+    "ordinary_only": {
+      "questions": 56,
+      "private": 0.0,
+      "ordinary": 40.0,
+      "forced_delta_credit": -45.0,
+      "delta_credit": -40.0,
+      "contribution": -0.125
+    },
+    "neither": {
+      "questions": 64,
+      "private": 0.0,
+      "ordinary": 0.0,
+      "forced_delta_credit": 0.0,
+      "delta_credit": 0.0,
+      "contribution": 0.0
+    }
+  },
+  "private_accuracy": 0.459375,
+  "ordinary_accuracy": 0.5703125,
+  "wins": 1,
+  "ties": 0,
+  "losses": 4,
+  "swap_assignments": 32,
+  "at_least_as_extreme": 4,
+  "exact_two_sided_p": 0.125,
+  "periods": {
+    "early": {
+      "delta_half_points": -9,
+      "mean_delta": -0.028125,
+      "common_delta": -0.0125,
+      "forced_delta": -0.00625,
+      "played_minus_forced_delta": -0.021875,
+      "differential_delta": -0.015625,
+      "matched_post_decisions": 58,
+      "differing_actions": 21,
+      "decomposition": {
+        "both_valid": {
+          "questions": 100,
+          "private": 72.0,
+          "ordinary": 76.5,
+          "forced_delta_credit": -1.0,
+          "delta_credit": -4.5,
+          "contribution": -0.028125
+        },
+        "both_incomplete": {
+          "questions": 56,
+          "private": 42.0,
+          "ordinary": 39.5,
+          "forced_delta_credit": 2.5,
+          "delta_credit": 2.5,
+          "contribution": 0.015625
+        },
+        "private_only": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        },
+        "ordinary_only": {
+          "questions": 4,
+          "private": 0.0,
+          "ordinary": 2.5,
+          "forced_delta_credit": -2.5,
+          "delta_credit": -2.5,
+          "contribution": -0.015625
+        },
+        "neither": {
+          "questions": 0,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.7125,
+      "ordinary_accuracy": 0.740625
+    },
+    "late": {
+      "delta_half_points": -62,
+      "mean_delta": -0.19375,
+      "common_delta": 0.015625,
+      "forced_delta": -0.2375,
+      "played_minus_forced_delta": 0.04375,
+      "differential_delta": -0.209375,
+      "matched_post_decisions": 20,
+      "differing_actions": 9,
+      "decomposition": {
+        "both_valid": {
+          "questions": 26,
+          "private": 20.0,
+          "ordinary": 17.0,
+          "forced_delta_credit": 1.0,
+          "delta_credit": 3.0,
+          "contribution": 0.01875
+        },
+        "both_incomplete": {
+          "questions": 14,
+          "private": 9.0,
+          "ordinary": 9.5,
+          "forced_delta_credit": -0.5,
+          "delta_credit": -0.5,
+          "contribution": -0.003125
+        },
+        "private_only": {
+          "questions": 4,
+          "private": 4.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 4.0,
+          "delta_credit": 4.0,
+          "contribution": 0.025
+        },
+        "ordinary_only": {
+          "questions": 52,
+          "private": 0.0,
+          "ordinary": 37.5,
+          "forced_delta_credit": -42.5,
+          "delta_credit": -37.5,
+          "contribution": -0.234375
+        },
+        "neither": {
+          "questions": 64,
+          "private": 0.0,
+          "ordinary": 0.0,
+          "forced_delta_credit": 0.0,
+          "delta_credit": 0.0,
+          "contribution": 0.0
+        }
+      },
+      "private_accuracy": 0.20625,
+      "ordinary_accuracy": 0.4
+    }
+  },
+  "meters": {
+    "calls": 976,
+    "unmetered": 5,
+    "metered_usd": 2.31459074,
+    "booked_usd": 2.44999874,
+    "metered_ktok": 426.766,
+    "booked_ktok": 441.182
+  },
+  "definitions": [
+    "Accuracy integrates uniform ties. Empty or unserved votes earn zero. Forced reuses the actual calls and service. Loss is forced minus played. The played minus forced delta is the between-arm difference in reporting gains.",
+    "Early and late are rounds 1-8 and 9-16. Counts and costs are totals. Booked totals include conservative missing meters. Voter totals exclude checks.",
+    "Post measures begin in round 3. Switches compare with the preceding round. Matched post decisions require both arms served.",
+    "Changed inputs count departures on valid post-warm-up answers including withholding. Nonidentity maps and rows count all post-warm-up plays. Last maps use the last such play per workload in the selected period.",
+    "Both_valid requires all four voter answers. Both_incomplete means both arms served with at least one invalid input. Stratum credit is in questions. Contributions use the full assigned denominator. These subsets depend on play."
+  ]
+}

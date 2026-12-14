@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "provider": "Runpod public GLM-5.3",
+  "dataset": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "bank_sha256": "cbf19b7eedcc6fe935980e2d4b3e7062dc718f5d1bdc0469d4ac7bb3e7252816",
+  "input_sha256": "0f099cca8f09a7047e6caf7bc9a83455acf24f5ae734b77121f2d4dff7d9abf6",
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "attempts": 182,
+  "valid": 164,
+  "metered": 182,
+  "sum_usd": 0.04689982000000001,
+  "input_tokens": 40716,
+  "output_tokens": 6425,
+  "conservative_usd": 0.04689982000000001,
+  "length_stops": 18,
+  "post_hoc_completion": {
+    "worst_coded_threshold": 0.11423373721991295,
+    "min_slope_20": 0.03998049096391641,
+    "min_slope_equal": 0.026058341597015665,
+    "limiting_agent": 3,
+    "setting": 1
+  },
+  "private_band": {
+    "pairs": 183,
+    "radius": 0.0908895938315831,
+    "upper": 0.15408586677335342,
+    "lower_20": 0.015986869177476784,
+    "draws": 2000
+  }
+}

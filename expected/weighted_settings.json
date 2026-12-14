@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "reward": 32,
+  "rounds": 200,
+  "batch": 28,
+  "streams": 16,
+  "exploration": 0.2,
+  "starts": [
+    "near_truth",
+    "near_pairs",
+    "permutations",
+    "iid"
+  ],
+  "alphas": [
+    0.2,
+    0.5,
+    0.8,
+    1.0
+  ],
+  "api_calls": 0,
+  "reference": "One of the existing six models, fixed minimum, always forwards",
+  "score": "Centered, no codes. Reference weight alpha, (1-alpha)/4 per other peer",
+  "rights": "All native settings, all answer-to-label maps and withholding",
+  "valid_inputs": "Missing inputs stay missing, all assignments in denominators",
+  "checks": "Explicit pair payments at rounds 1, 5 and 200 on sampled paths",
+  "uniform_source": "anchor_endpoints.csv",
+  "uniform_file_sha256": "f001489f2b71ff112d77854ded8deb7955e799068e7fb807b20ae6015cd9ff7f",
+  "uniform_ref0_profiles_checked": 64,
+  "identity": "All five strategic agents copy all ten input labels",
+  "identity_same_settings": "Plurality with all maps replaced by identity",
+  "unilateral_identity_score_gain": "Mean change for one learner at fixed settings, unscaled",
+  "units": "Accuracy as fraction. Costs in upper kTok per task, including fixed peer.",
+  "pairing": "Same sampled batches, settings exploration and initial policies across weights",
+  "pooling": "Equal weight per anchor, stream and included start. Descriptive only."
+}

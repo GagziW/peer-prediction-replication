@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the replication materials."
+type: software
+title: "High effort and lost information in peer prediction for language model agents — replication materials"
+authors:
+  - family-names: Witt
+    given-names: Leon
+    orcid: "https://orcid.org/0000-0002-9984-3213"
+  - family-names: Klinger
+    given-names: Lucy
+    orcid: "https://orcid.org/0000-0003-3339-5232"
+repository-code: "https://github.com/GagziW/peer-prediction-replication"
+version: "1.0.0"
+date-released: 2026-12-14

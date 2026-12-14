@@ -1,0 +1,82 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{8.3}{9.3}\selectfont,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  flow/.style={->,>=stealth,line width=.85pt,draw=deepblue},
+  returnpath/.style={->,>=stealth,line width=1.05pt,draw=marine},
+  stage/.style={font=\sffamily\bfseries\fontsize{8.4}{9.6}\selectfont,text=deepblue},
+  smalltext/.style={font=\sffamily\fontsize{7.9}{9.2}\selectfont},
+  line join=round,line cap=round]
+\definecolor{deepblue}{RGB}{30,69,101}
+\definecolor{marine}{RGB}{3,110,99}
+\definecolor{rust}{RGB}{151,65,28}
+% Only the shaded region feeds back to the next round.
+\draw[rounded corners=5pt,marine!65,line width=.65pt,fill=marine!3]
+   (0,0) rectangle (10.52,5.24);
+\draw[rounded corners=5pt,rust!65,line width=.65pt,fill=rust!4]
+   (10.94,0) rectangle (13.46,5.24);
+\node[stage] at (1.10,4.82) {New batch};
+\node[stage] at (3.98,4.82) {1\quad Commit separately};
+\node[stage] at (8.02,4.82) {2\quad Infer and report};
+\node[stage,rust] at (12.20,4.82) {Evaluation};
+% Four question cards.
+\foreach \offset in {.18,.12,.06,0}{
+  \draw[deepblue,fill=white,rounded corners=1pt,line width=.45pt]
+     (.55+\offset,3.03+\offset) rectangle (1.36+\offset,3.98+\offset);}
+\node[deepblue,font=\sffamily\Large\bfseries] at (.955,3.51) {?};
+\node at (1.07,2.60) {4 questions};
+\node[smalltext,align=center] at (1.07,2.04) {Reserve cost\\before calls};
+% Two independent policies with distinct robot glyphs.
+\draw[deepblue,line width=.85pt] (1.60,3.40)--(1.95,3.40);
+\foreach \y/\name/\tone in {3.98/K2.6/deepblue,2.74/K3/marine}{
+  \draw[flow] (1.95,3.40)--(1.95,\y)--(2.35,\y);
+  \draw[rounded corners=3pt,draw=\tone!65,fill=white]
+    (2.35,\y-.50) rectangle (5.57,\y+.50);
+  \begin{scope}[shift={(2.91,\y)}]
+    \draw[\tone,thick] (0,.13)--(0,.32);
+    \fill[\tone] (0,.32) circle (.055);
+    \fill[\tone!70,rounded corners=.5pt] (-.39,-.11) rectangle (.39,.08);
+    \draw[draw=\tone,fill=\tone!11,rounded corners=2pt,line width=.55pt]
+        (-.31,-.25) rectangle (.31,.21);
+    \fill[\tone,rounded corners=1.4pt] (-.24,-.13) rectangle (.24,.10);
+    \foreach \eye in {-.108,.108} \fill[white] (\eye,-.01) circle (.044);
+  \end{scope}
+  \node[stage,text=\tone] at (4.37,\y+.15) {Kimi \name};
+  \node[smalltext] at (4.37,\y-.18) {Setting + map};
+  \draw[flow] (5.57,\y)--(6.05,\y);
+  \draw[rounded corners=3pt,draw=deepblue!45,fill=white]
+    (6.05,\y-.50) rectangle (9.91,\y+.50);
+  \node at (6.87,\y) {Answer};
+  \draw[flow] (7.56,\y)--(8.48,\y);
+  \node[smalltext,marine] at (8.02,\y+.22) {map};
+  \node at (9.16,\y) {Report};
+  \draw[deepblue,line width=.85pt] (9.91,\y)--(10.20,\y)--(10.20,3.36);
+}
+\node[smalltext,deepblue] at (7.98,1.98) {Ordinary labels or private codes};
+% Scoring and the controller update take place after the two reports.
+\fill[deepblue] (10.20,3.36) circle (.05);
+\draw[returnpath,rounded corners=2pt] (10.20,3.36)--(10.20,.97)--(9.93,.97);
+\draw[rounded corners=3pt,marine!75,fill=white] (5.85,.32) rectangle (9.93,1.60);
+\node[stage,marine] at (7.89,1.29) {3\quad Score reports};
+\node[smalltext] at (7.89,.95) {Peer (80\% chance)};
+\node[smalltext] at (7.89,.62) {GLM (20\% chance)};
+\draw[returnpath] (5.85,.97)--(5.20,.97);
+\draw[rounded corners=3pt,marine!75,fill=white] (2.72,.32) rectangle (5.20,1.60);
+\node[stage,marine] at (3.96,1.29) {4\quad Update};
+\node[smalltext] at (3.96,.95) {Own cost and};
+\node[smalltext] at (3.96,.62) {payoff table};
+\node[smalltext,marine] at (3.96,1.98) {Each controller};
+\draw[returnpath,rounded corners=3pt] (2.72,.97)--(1.08,.97)--(1.08,1.68);
+\node[smalltext,marine] at (1.65,.61) {Next batch};
+% The evaluation branch has no return path.
+\draw[flow,rust] (10.20,3.36)--(11.24,3.36);
+\draw[rounded corners=3pt,draw=rust!65,fill=white] (11.24,2.82) rectangle (13.16,3.90);
+\node[align=center] at (12.20,3.36) {Plurality\\vote};
+\draw[flow,rust] (12.20,2.82)--(12.20,2.14);
+\draw[rounded corners=3pt,draw=rust!65,fill=white] (11.24,1.06) rectangle (13.16,2.14);
+\node[align=center] at (12.20,1.60) {Check with\\answer key};
+\node[smalltext,rust,align=center] at (12.20,.53) {No feedback\\to agents};
+\end{tikzpicture}
+\end{document}

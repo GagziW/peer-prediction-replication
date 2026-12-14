@@ -1,0 +1,1 @@
+{"batch":4,"cap":0.15,"models":["zai-org/GLM-5.3","kimi-k2.6","kimi-k3"],"numpy":"2.4.6","output_tokens":512,"prices":[[0.77,2.42],[0.95,4.0],[3.0,15.0]],"python":"3.11.15","reference_probability":0.2,"rounds":8,"seed":42,"source":"1a1741c62a1e1125f12b02fbcb8783d4cb835ead","tasks_sha256":"aa69cb13c8269dbb26210cbcf0e0d491e30675d106d1fade16408c7cb71a737f","workloads":8}

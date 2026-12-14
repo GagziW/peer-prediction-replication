@@ -1,0 +1,70 @@
+{
+  "dataset": "TIGER-Lab/MMLU-Pro (archived September 2026)",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "source": "500e5bd2cabdeeb25217f99e72c5a9612251f904",
+  "seed": 42,
+  "steps": [
+    "check",
+    "profiles",
+    "learning",
+    "intervention",
+    "coded",
+    "anchor",
+    "weighted",
+    "thresholds",
+    "comparisons"
+  ],
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "input_json_sha256": {
+    "bank": "cbf19b7eedcc6fe935980e2d4b3e7062dc718f5d1bdc0469d4ac7bb3e7252816",
+    "evaluation": "d2df9e41509b3c2c9a958c585db281ac6af191e6ee0eee67245932e7b308329b"
+  },
+  "samples": [
+    252,
+    182
+  ],
+  "models": [
+    "gpt-5-nano",
+    "claude-haiku-4-5",
+    "qwen3.5-flash",
+    "gpt-oss-20b",
+    "deepseek-v4.1-flash",
+    "seed-2.0-mini"
+  ],
+  "settings": [
+    [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    [
+      "off",
+      "think1024",
+      "think1536",
+      "think2048"
+    ],
+    [
+      "off",
+      "think512",
+      "think1024",
+      "think2048",
+      "think4096"
+    ],
+    [
+      "low",
+      "medium",
+      "high"
+    ],
+    [
+      "off",
+      "on"
+    ],
+    [
+      "off",
+      "on"
+    ]
+  ],
+  "api_calls": 0
+}
